@@ -1,0 +1,5 @@
+working/node_modules
+working/dist
+.DS_Store
+.env
+.env.local

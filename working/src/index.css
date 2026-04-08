@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-black text-stone-200;
+    margin: 0;
+    font-family: 'Futura', 'Century Gothic', 'Trebuchet MS', 'Arial', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: radial-gradient(ellipse at top, #1a2528 0%, #000000 60%);
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+      radial-gradient(circle at 50% 20%, rgba(78, 120, 128, 0.12) 0%, transparent 50%),
+      radial-gradient(circle at 50% 80%, rgba(194, 154, 108, 0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      linear-gradient(180deg, rgba(78, 120, 128, 0.02) 0%, transparent 30%, transparent 70%, rgba(194, 154, 108, 0.03) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .dune-title {
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 300;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8),
+                 0 0 30px rgba(194, 154, 108, 0.3);
+  }
+
+  .atmospheric-glow {
+    box-shadow: 0 0 40px rgba(78, 120, 128, 0.2),
+                inset 0 0 30px rgba(78, 120, 128, 0.05),
+                0 8px 16px rgba(0, 0, 0, 0.6);
+  }
+
+  .cinematic-overlay {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cinematic-overlay::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(78, 120, 128, 0.1) 0%,
+      transparent 20%,
+      transparent 80%,
+      rgba(0, 0, 0, 0.4) 100%
+    );
+    pointer-events: none;
+  }
+
+  .mist-effect {
+    animation: mist 12s ease-in-out infinite;
+  }
+
+  @keyframes mist {
+    0%, 100% { opacity: 0.4; transform: translateY(0); }
+    50% { opacity: 0.7; transform: translateY(-10px); }
+  }
+
+  .atmospheric-texture {
+    background-image:
+      linear-gradient(180deg, rgba(78, 120, 128, 0.03) 0%, transparent 50%, rgba(194, 154, 108, 0.02) 100%);
+  }
+
+  .dune-subtitle {
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 400;
+    font-size: 0.75rem;
+  }
+
+  .poster-border {
+    border: 1px solid rgba(78, 120, 128, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5),
+                inset 0 0 20px rgba(78, 120, 128, 0.03);
+  }
+}
